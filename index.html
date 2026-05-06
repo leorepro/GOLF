@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOLF 學用接軌聯盟｜文法商人才科技業導航</title>
+    
+    <!-- SEO & Social Media Meta Tags -->
+    <meta name="description" content="幫助文法商學生打破科系框架，掌握科技產業必備的數據、數位與跨部門能力。">
+    <meta property="og:title" content="文法商人才進入科技業：一頁式導覽網站">
+    <meta property="og:description" content="GOLF 學用接軌聯盟：您的跨域轉職第一站。">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .nav-button.active {
+            background-color: #1d4ed8;
+            color: white;
+            border-color: #1d4ed8;
+        }
+        .role-card.active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-panel px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">G</div>
+                <span class="text-xl font-bold tracking-tight text-slate-800">GOLF 聯盟</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-bold text-slate-600 uppercase tracking-wide">
+                <a href="#roles" class="hover:text-blue-600 transition-colors">職缺探索</a>
+                <a href="#skills" class="hover:text-blue-600 transition-colors">能力矩陣</a>
+                <a href="#courses" class="hover:text-blue-600 transition-colors">精選課程</a>
+            </div>
+            <a href="https://golf.104.com.tw/" target="_blank" class="bg-blue-600 text-white px-5 py-2 rounded-full text-xs font-bold hover:bg-blue-700 transition-all shadow-md">立即註冊</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative bg-slate-900 text-white py-24 md:py-32 px-6 overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-30">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500 rounded-full blur-[120px] -mr-64 -mt-64"></div>
+            <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-teal-500 rounded-full blur-[100px] -ml-48 -mb-48"></div>
+        </div>
+        
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 bg-white/10 rounded-full text-blue-300 text-xs font-bold mb-8 border border-white/10">
+                <span>🚀 2026 文法商人才轉型專案</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-8 tracking-tight leading-tight">
+                你的文科背景<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-400">是科技業的稀缺資源</span>
+            </h1>
+            <p class="text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+                行銷、專案管理、商務開發——科技產業需要你的邏輯與感性。GOLF 協助你對齊技能，完成從校園到科技職場的關鍵跳躍。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#roles" class="bg-white text-slate-900 font-bold py-4 px-10 rounded-xl hover:bg-blue-50 transition-all">
+                    探索適合我的職位
+                </a>
+                <a href="#courses" class="bg-slate-800 text-white font-bold py-4 px-10 rounded-xl border border-white/10 hover:bg-slate-700 transition-all">
+                    預覽培訓課程
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Role Explorer Section -->
+    <section id="roles" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4">第一站：鎖定你的職涯賽道</h2>
+            <p class="text-slate-500 max-w-2xl mx-auto">我們從科技業 JD (Job Description) 中盤點出最適合文法商人才的職位。請點擊不同角色，了解其工作重點與能力分布。</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10">
+            <!-- Sidebar Nav -->
+            <div class="lg:col-span-4 flex flex-col space-y-4" id="role-nav"></div>
+
+            <!-- Content Area -->
+            <div class="lg:col-span-8 bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-100 flex flex-col">
+                <div class="flex flex-col md:flex-row justify-between items-start mb-10 pb-10 border-b border-slate-100">
+                    <div class="max-w-lg">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span id="job-icon" class="text-4xl">🎯</span>
+                            <h3 id="job-title" class="text-3xl font-bold text-slate-900 tracking-tight"></h3>
+                        </div>
+                        <p id="job-desc" class="text-slate-600 leading-relaxed text-lg"></p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">必備職能組合</h4>
+                        <div id="job-skills" class="flex flex-wrap gap-2"></div>
+                        <div class="mt-12 p-6 bg-blue-50 rounded-2xl border border-blue-100">
+                            <h5 class="font-bold text-blue-900 mb-2">💡 文法商優勢</h5>
+                            <p class="text-sm text-blue-700 leading-relaxed">擅長跨部門溝通、故事行銷與邏輯論述，是將科技產品價值最大化的核心力量。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">核心能力雷達</h4>
+                        <div class="chart-container">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section id="skills" class="py-24 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">第二站：解構核心轉型能力</h2>
+                <p class="text-slate-500">不一定要會寫 Code，但一定要懂科技產業的語言。我們將其歸納為四大關鍵模組。</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-blue-400 transition-all group">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all">💼</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">商業能力</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">掌握市場分析、競品調研及商業模式。重點在於如何理解科技產品的「獲利邏輯」。</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-teal-400 transition-all group">
+                    <div class="w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-teal-600 group-hover:text-white transition-all">📊</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">數據能力</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">學會使用 Excel 進階分析與數據視覺化。在科技業，我們用「數據」說話而非感覺。</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-indigo-400 transition-all group">
+                    <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-all">🌐</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">數位工具</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">從 AI 協作 (ChatGPT) 到專案管理工具 (Jira/Notion)，數位效率是職場基本功。</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:border-orange-400 transition-all group">
+                    <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-orange-600 group-hover:text-white transition-all">🤝</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">跨部協作</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">掌握敏捷開發 (Agile) 概念，建立與工程師及設計師溝通的「共通語言」。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Section -->
+    <section id="courses" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <div class="max-w-2xl">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">第三站：GOLF 精選學習路徑</h2>
+                <p class="text-slate-500">GOLF 平台彙整了數百門企業認證課程。我們特別過濾出適合文法商學生入門的優質內容。</p>
+            </div>
+            <div class="flex flex-wrap gap-2" id="filter-nav"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="course-list"></div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-100 py-16 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+            <div class="flex items-center space-x-2 mb-6 md:mb-0">
+                <div class="w-6 h-6 bg-slate-800 rounded flex items-center justify-center text-white font-bold text-[10px]">G</div>
+                <span class="font-bold text-slate-800">GOLF 學用接軌聯盟</span>
+            </div>
+            <p>© 2026 GOLF Alliance. Empowering Humanities and Social Science Talents.</p>
+        </div>
+    </footer>
+
+    <script>
+        const state = {
+            activeJob: 'marketing',
+            activeFilter: 'all',
+            chart: null
+        };
+
+        const jobData = {
+            marketing: {
+                title: "行銷 / 產品行銷 (PMM)",
+                icon: "📈",
+                desc: "在科技業，行銷不僅是推廣，更是將複雜的技術規格轉化為「用戶價值」。您將負責市場分析、產品定位與 GTM 策略。",
+                skills: ["市場調研", "數據分析 (GA4)", "文案敘事", "數位行銷工具"],
+                stats: [85, 75, 90, 65]
+            },
+            bd: {
+                title: "商務開發 (BD)",
+                icon: "🤝",
+                desc: "負責尋找策略合作夥伴，開拓新市場渠道。這需要極高的溝通彈性、合約談判能力與對產業價值鏈的深刻理解。",
+                skills: ["商務談判", "CRM 管理", "財務基礎", "資源盤點"],
+                stats: [95, 55, 85, 45]
+            },
+            pm: {
+                title: "專案管理 (PM)",
+                icon: "🗓️",
+                desc: "科技業的核心運作。協調軟硬體工程師與設計師，確保產品如期交付。是技術與商業間最重要的翻譯官。",
+                skills: ["敏捷開發 (Agile)", "風險管理", "流程控管", "溝通協調"],
+                stats: [70, 50, 95, 60]
+            },
+            cs: {
+                title: "客戶成功 (CS)",
+                icon: "💬",
+                desc: "常見於 SaaS 服務。不僅是客服，更是顧問，負責確保客戶持續獲益。擅長維繫關係與痛點分析。",
+                skills: ["主動式溝通", "數據監測", "產品教育", "解決問題"],
+                stats: [75, 65, 90, 50]
+            },
+            hr: {
+                title: "人力資源 (HR / HRBP)",
+                icon: "👥",
+                desc: "協助招募頂尖工程師與經營組織文化。HRBP 需深入了解業務端需求，提供專業組織發展建議。",
+                skills: ["招募技巧", "員工關係", "組織行為", "勞動法規"],
+                stats: [65, 40, 90, 30]
+            }
+        };
+
+        const courseData = [
+            { id: 1, title: "半導體產業趨勢入門", cat: "business", org: "力積電", label: "產業知識" },
+            { id: 2, title: "數位行銷數據分析實戰", cat: "data", org: "104 資訊", label: "數據能力" },
+            { id: 3, title: "跨部門溝通與職場衝突", cat: "soft", org: "友達光電", label: "軟實力" },
+            { id: 4, title: "AI 助理應用與效率提升", cat: "digital", org: "緯創資通", label: "數位工具" },
+            { id: 5, title: "敏捷專案管理基礎", cat: "soft", org: "研華科技", label: "管理能力" },
+            { id: 6, title: "商業簡報邏輯與溝通", cat: "business", org: "台達電子", label: "商業能力" }
+        ];
+
+        function initRadar() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            state.chart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['商業洞察', '數據能力', '跨部協作', '數位工具'],
+                    datasets: [{
+                        label: '能力權重',
+                        data: jobData[state.activeJob].stats,
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { r: { beginAtZero: true, max: 100, ticks: { display: false } } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function updateJob() {
+            const job = jobData[state.activeJob];
+            document.getElementById('job-title').innerText = job.title;
+            document.getElementById('job-icon').innerText = job.icon;
+            document.getElementById('job-desc').innerText = job.desc;
+            const skillContainer = document.getElementById('job-skills');
+            skillContainer.innerHTML = job.skills.map(s => `<span class="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold border border-slate-200"># ${s}</span>`).join('');
+            state.chart.data.datasets[0].data = job.stats;
+            state.chart.update();
+            renderJobNav();
+        }
+
+        function renderJobNav() {
+            const nav = document.getElementById('role-nav');
+            nav.innerHTML = Object.keys(jobData).map(key => `
+                <button onclick="state.activeJob='${key}'; updateJob();" class="role-card flex items-center space-x-4 p-5 rounded-2xl border text-left transition-all ${state.activeJob === key ? 'active' : 'bg-white border-slate-100 hover:border-blue-300'}">
+                    <span class="text-2xl">${jobData[key].icon}</span>
+                    <span class="font-bold text-slate-800">${jobData[key].title}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderCourses() {
+            const list = document.getElementById('course-list');
+            const filtered = state.activeFilter === 'all' ? courseData : courseData.filter(c => c.cat === state.activeFilter);
+            list.innerHTML = filtered.map(c => `
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer group flex flex-col h-full animate-fade-in">
+                    <div class="mb-4"><span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg text-[10px] font-bold tracking-wider uppercase">${c.label}</span></div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600">${c.title}</h4>
+                    <p class="text-sm text-slate-400 mt-auto pt-6 border-t border-slate-50 flex items-center justify-between">
+                        <span>🏢 提供：${c.org}</span>
+                        <span class="text-blue-500 font-bold">➜</span>
+                    </p>
+                </div>
+            `).join('');
+            
+            const fnav = document.getElementById('filter-nav');
+            const filters = [{id:'all',l:'所有'},{id:'business',l:'商業'},{id:'data',l:'數據'},{id:'digital',l:'工具'},{id:'soft',l:'溝通'}];
+            fnav.innerHTML = filters.map(f => `
+                <button onclick="state.activeFilter='${f.id}'; renderCourses();" class="px-5 py-2 rounded-full border text-xs font-bold transition-all ${state.activeFilter === f.id ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-500 border-slate-200 hover:border-blue-400'}">${f.l}</button>
+            `).join('');
+        }
+
+        window.onload = () => { initRadar(); updateJob(); renderCourses(); };
+    </script>
+</body>
+</html>
